@@ -92,5 +92,5 @@ html[lang] body[data-type-scale="four"]:not(#rp-type) .region-place span {min-wi
 }
 
 /* Reviewed middle ground: stronger headings, same four levels, Lots unchanged. */
-body[data-type-scale="four"]:not([data-page="lotes"]):not(.embedded-lotes2){--type-large:3.75rem;--type-medium:2.25rem}
-@media(max-width:760px){body[data-type-scale="four"]:not([data-page="lotes"]):not(.embedded-lotes2){--type-large:2.75rem;--type-medium:2rem}}
+body[data-type-scale="four"]:not([data-page="lotes"]):not(.embedded-lotes2){--type-large:4.25rem;--type-medium:2.5rem}
+@media(max-width:760px){body[data-type-scale="four"]:not([data-page="lotes"]):not(.embedded-lotes2){--type-large:3rem;--type-medium:2.25rem}}

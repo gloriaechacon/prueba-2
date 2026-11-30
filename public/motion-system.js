@@ -204,7 +204,7 @@
     const variant = mobile || portrait ? 'mobile' : 'desktop';
     // Complete approach over a four-second-equivalent scroll distance (source 7.93s).
     arrival.style.height = variant === 'desktop' ? '251.324svh' : '175.662svh';
-    import('/hero-sequence.js?v=mobile20261130').then(m => m.mountSequence(sceneEl, { variant })).then(c => {
+    import('/hero-sequence.js?v=followup20261130').then(m => m.mountSequence(sceneEl, { variant })).then(c => {
       ctrl = c; ctrl.setProgress(progress);
       return ctrl.ready;
     }).then(() => { sceneEl.classList.add('is-live'); window.__arrivalReady = true; })
@@ -241,6 +241,12 @@
       .fromTo(inners(beats[2]), { y: 0, yPercent: 110 }, { yPercent: 0, duration: 0.06, stagger: 0.02 }, 0.84);   // manifest: door opens from 0.85
     tl.fromTo(footer, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.05 }, 0.9);
     if (nav) nav.dataset.tone = 'ink';
+
+    let syncFrame=0;
+    const syncArrival=()=>{syncFrame=0;const r=arrival.getBoundingClientRect();const span=arrival.offsetHeight-innerHeight;const p=Math.max(0,Math.min(1,span>0?-r.top/span:0));ctrl?.setProgress(p);};
+    window.addEventListener('scroll',()=>{if(!syncFrame)syncFrame=requestAnimationFrame(syncArrival)},{passive:true});
+    window.addEventListener('pageshow',syncArrival);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncArrival()});
 
     /* Intro wordmark: once per session, then the first headline rises. */
     let seen = false;

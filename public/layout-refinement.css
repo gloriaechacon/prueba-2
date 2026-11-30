@@ -38,3 +38,37 @@ html[lang] body[data-type-scale="four"]:not(#rp-type) .leaflet-control-zoom a sp
  .hm-select .hm-card,.hm-select .hm-card[data-active=true]{height:310px;flex:none}
 }
 .hm-select .hm-card-info{bottom:48px}
+
+/* Follow-up: consistent collapsed navigation, complete cards and stronger contrast. */
+@media(min-width:701px) and (max-width:1400px){
+ html body[data-type-scale="four"] .final-nav{display:flex;flex-wrap:nowrap}
+ html body[data-type-scale="four"] .final-nav .final-menu{order:-2;margin:0 12px 0 0;flex-shrink:0}
+ html body[data-type-scale="four"] .final-nav .rpc-language-control{margin-left:auto;width:44px;height:44px;padding:0!important;position:relative;border:1px solid currentColor;border-radius:8px;display:grid;place-items:center}
+ html body[data-type-scale="four"] .final-nav .rpc-language-control>span{display:flex}
+ html body[data-type-scale="four"] .final-nav .rpc-language-control::after{display:none}
+ html body[data-type-scale="four"] .final-nav .rpc-language-control select{position:absolute;inset:0;width:44px;min-width:0;height:44px;opacity:0}
+}
+html body .site-drawer #final-links{display:flex!important;flex-direction:column;align-items:stretch;padding:0!important;margin:0!important;width:100%;min-width:0}
+html body .site-drawer #final-links a{margin:0!important;width:100%;box-sizing:border-box}
+.teaser--area:has(.teaser-video){grid-template-rows:auto auto}
+.rt{--rt-h:1100px!important}
+.rt .rt-card{height:var(--rt-h)!important}
+.rt-pass-slot{flex:none}
+.rt .route-pass-desc{display:block;overflow:visible;-webkit-line-clamp:unset}
+.rt .rt-card .rt-photo{min-height:220px}
+@media(max-width:860px){.rt{--rt-h:1150px!important}.rt .rt-card .rt-photo{flex:1 1 auto!important;height:auto!important;max-height:360px}.rt .rt-left{height:auto}.rt #region-map{height:560px!important}}
+.collection-close{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:40px!important}
+.collection-close h2{max-width:none!important;margin:0!important;flex:1}
+.collection-close h2 em{display:inline!important}
+.collection-close .btn{flex-shrink:0}
+@media(max-width:760px){.collection-close{flex-direction:column!important;align-items:flex-start!important;gap:24px!important}}
+.hm-select .hm-card::after{background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.50) 35%,rgba(0,0,0,.08) 70%,transparent)!important}
+.hm-select .hm-card-info{z-index:2;text-shadow:0 1px 3px #0008}
+.final-dossier .page-intro-shade{background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.28) 55%,rgba(0,0,0,.08)),linear-gradient(0deg,rgba(0,0,0,.42),transparent 70%)!important}
+.references-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(760px,calc(100vw - 32px));max-height:85dvh;padding:28px;background:var(--c-paper);color:var(--c-ink);border:1px solid var(--c-line-mid);border-radius:16px;overflow:auto}
+.references-dialog::backdrop{background:#0009;backdrop-filter:blur(5px)}
+.references-dialog .references-close{float:right;min-width:44px;min-height:44px;margin:0 0 20px 20px}
+.references-dialog h2{font:var(--t-title)!important;margin:0 0 24px}
+.references-dialog a{display:block;padding:16px 0;border-top:1px solid var(--c-line);font:var(--t-body)!important;color:inherit;text-decoration:underline}
+.imap-reference-open{background:transparent;color:var(--inv-gold);border:1px solid currentColor;min-height:44px;padding:10px 16px;cursor:pointer}
+.imap .imap-slide{justify-content:flex-start}

@@ -261,7 +261,7 @@
       const refLabel = ({en:'References',es:'Referencias',pt:'Referências'})[lang()];
       const expandLabel = ({en:'Expand references',es:'Expandir referencias',pt:'Expandir referências'})[lang()];
       const refLinks = refs.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span data-no-translate>${esc(s.publisher)}</span> · ${esc(s.title)}</a>`).join('');
-      const references = refs.length > 2 ? `<details class="imap-references"><summary data-no-translate>${expandLabel} (${refs.length})</summary><div>${refLinks}</div></details>` : `<div class="imap-references"><strong data-no-translate>${refLabel}</strong><div>${refLinks}</div></div>`;
+      const references = refs.length > 2 ? `<div class="imap-references"><button class="imap-reference-open" type="button" data-no-translate>${expandLabel} (${refs.length})</button><template>${refLinks}</template></div>` : `<div class="imap-references"><strong data-no-translate>${refLabel}</strong><div>${refLinks}</div></div>`;
       const note = p.caveat || p.meaning || '';
       return `<span class="imap-cat" data-no-translate>${esc(CATEGORY[p.category]?.[lang()] || p.category)}</span>
         <h3 class="imap-name">${esc(loc.name)}</h3>
@@ -271,6 +271,29 @@
         <dl class="imap-facts"><div><dd>${esc(p.date)}</dd></div><div><dd>${esc(p.location)}</dd></div></dl>
         ${note ? `<p class="imap-note">${esc(note)}</p>` : ''}${references}`;
     };
+    const refDialog = document.createElement('dialog');
+    refDialog.className='references-dialog'; document.body.append(refDialog);
+    stack.addEventListener('click', e => {
+      const button=e.target.closest('.imap-reference-open'); if(!button)return;
+      const label=({en:'References',es:'Referencias',pt:'Referências'})[lang()];
+      const close=({en:'Close',es:'Cerrar',pt:'Fechar'})[lang()];
+      refDialog.innerHTML=`<button class="references-close" aria-label="${close}">×</button><h2 id="references-title">${label}</h2>${button.nextElementSibling.innerHTML}`;
+      refDialog.setAttribute('aria-labelledby','references-title');
+      refDialog.querySelector('button').onclick=()=>refDialog.close();
+      document.dispatchEvent(new CustomEvent('rpc:content'));refDialog.showModal();
+    });
+    refDialog.addEventListener('click',e=>{if(e.target===refDialog){const r=refDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)refDialog.close()}});
+    let measureTimer;
+    function sizeProjectCards(){
+      clearTimeout(measureTimer);
+      measureTimer=setTimeout(()=>{
+        const measure=document.createElement('div');measure.style.cssText=`position:absolute;visibility:hidden;pointer-events:none;width:${stack.clientWidth}px;left:0;top:0`;
+        measure.innerHTML=all.map(step=>`<div class="imap-slide" style="position:relative;height:auto;min-height:0">${cardHTML(step)}</div>`).join('');
+        stack.append(measure);document.dispatchEvent(new CustomEvent('rpc:content'));
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{stack.style.minHeight=Math.ceil(Math.max(...[...measure.children].map(e=>e.getBoundingClientRect().height)))+'px';measure.remove()}));
+      },100);
+    }
+    document.fonts.ready.then(sizeProjectCards);window.addEventListener('resize',sizeProjectCards);document.addEventListener('rpc:language',sizeProjectCards);
     function show(i, prev, dir = 1, first = false) {
       const step = steps[i];
       const { loc } = step;
