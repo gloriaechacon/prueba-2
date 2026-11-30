@@ -135,7 +135,7 @@
         </div>
         <figure class="ifig-visual" aria-hidden="true">${visualSVG(kind)}<figcaption>Visual esquemático · sin serie temporal</figcaption></figure>
         <footer class="ifig-meta">
-          <div><span class="ifig-period">${esc(it.period)}</span></div>
+          <div><span class="ifig-period">${esc(it.period)}</span>${src ? `<a class="ifig-reference" href="${esc(src.url)}" target="_blank" rel="noopener"><span>Referencia</span>: <span data-no-translate>${esc(src.publisher)}</span> · ${esc(src.title)}</a>` : ""}</div>
           <span class="ifig-status">${esc(it.status)}</span>
         </footer>
       </article>`;
@@ -257,7 +257,11 @@
     const counter = root.querySelector('.imap-count');
 
     const cardHTML = ({ loc, p }) => {
-      const src = p.sources.map(id => sources.get(id)).filter(Boolean)[0];
+      const refs = p.sources.map(id => sources.get(id)).filter(Boolean);
+      const refLabel = ({en:'References',es:'Referencias',pt:'Referências'})[lang()];
+      const expandLabel = ({en:'Expand references',es:'Expandir referencias',pt:'Expandir referências'})[lang()];
+      const refLinks = refs.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span data-no-translate>${esc(s.publisher)}</span> · ${esc(s.title)}</a>`).join('');
+      const references = refs.length > 2 ? `<details class="imap-references"><summary data-no-translate>${expandLabel} (${refs.length})</summary><div>${refLinks}</div></details>` : `<div class="imap-references"><strong data-no-translate>${refLabel}</strong><div>${refLinks}</div></div>`;
       const note = p.caveat || p.meaning || '';
       return `<span class="imap-cat" data-no-translate>${esc(CATEGORY[p.category]?.[lang()] || p.category)}</span>
         <h3 class="imap-name">${esc(loc.name)}</h3>
@@ -265,14 +269,21 @@
         <strong class="imap-metric" data-no-translate>${esc(p.metric)}</strong>
         <span class="imap-unit">${esc(p.unit)}</span>
         <dl class="imap-facts"><div><dd>${esc(p.date)}</dd></div><div><dd>${esc(p.location)}</dd></div></dl>
-        ${note ? `<p class="imap-note">${esc(note)}</p>` : ''}`;
+        ${note ? `<p class="imap-note">${esc(note)}</p>` : ''}${references}`;
     };
     function show(i, prev, dir = 1, first = false) {
       const step = steps[i];
       const { loc } = step;
       const at = [loc.lat, loc.lon];
       const km = haversine(origin, at);
-      dots.forEach((d, id) => { d.getElement()?.classList.toggle('is-active', id === loc.id); d.setZIndexOffset(id === loc.id ? 1000 : 0); });
+      dots.forEach((d, id) => {
+        const enabled = steps.some(s => s.loc.id === id), node = d.getElement();
+        node?.classList.toggle('is-active', id === loc.id);
+        node?.classList.toggle('is-filtered-out', !enabled);
+        node?.setAttribute('aria-disabled', String(!enabled));
+        if(node) node.style.pointerEvents = enabled ? '' : 'none';
+        d.setZIndexOffset(id === loc.id ? 1000 : 0);
+      });
       link.setLatLngs([origin, at]);
       const path = link.getElement();
       if (path) { path.setAttribute('pathLength', '1'); path.classList.remove('is-drawn'); void path.getBoundingClientRect(); requestAnimationFrame(() => path.classList.add('is-drawn')); }
@@ -318,41 +329,8 @@
       ctl.reset();
       show(0, null, 1);
     }));
-    /* Full catalogue under the map (same 13 projects, dossier style). A row sends you back to the
-       map and flies to that project. */
-    const cat = document.createElement('div');
-    cat.className = 'imap-catalog';
-    const catRows = () => all.map(({ loc, p }, i) => {
-      const refs = p.sources.map(id => sources.get(id)).filter(Boolean);
-      const src = refs[0];
-      const referenceLabel = ({en:'References',es:'Referencias',pt:'Referências'})[lang()] || 'References';
-      return `<li><button type="button" class="imap-cat-row" data-i="${i}" data-key="${esc(p.id + '|' + loc.id)}">
-        <span class="idos-n" data-no-translate>${pad(i + 1)}</span>
-        <span class="imap-cat-main"><span class="idos-row-title">${esc(loc.name)}</span><span class="t-label imap-cat-catg"><span data-no-translate>${esc(CATEGORY[p.category]?.[lang()] || p.category)}</span> · <span>${esc(p.status)}</span></span></span>
-        <span class="imap-cat-fig"><strong class="t-title" data-no-translate>${esc(p.metric)}</strong><span class="t-small">${esc(p.unit)}</span></span>
-        <span class="imap-cat-src t-small"><span>${esc(p.date)}</span>${src ? ` · <span data-no-translate>${esc(src.publisher)}</span>` : ''}</span></button><div class="imap-cat-references"><span class="t-label" data-no-translate>${referenceLabel}</span>${refs.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" class="t-small"><span data-no-translate>${esc(s.publisher)}</span> · <span>${esc(s.title)}</span></a>`).join('')}</div></li>`;
-    }).join('');
-    cat.innerHTML = `<button type="button" class="imap-cat-toggle" aria-expanded="false" aria-controls="imap-cat-list"><span class="imap-cat-title">Ver los 13 proyectos</span><small class="t-small imap-cat-sub">Listado completo con cifras y fechas</small><svg class="catalog-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></button>
-      <div class="imap-cat-panel" id="imap-cat-list" hidden><ol class="imap-cat-list">${catRows()}</ol></div>`;
-    root.append(cat);
-    const toggle = cat.querySelector('.imap-cat-toggle'), panel = cat.querySelector('.imap-cat-panel');
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(open));
-      if (open) { panel.hidden = false; if (!reduce.matches) panel.animate([{ height: '0px', opacity: 0 }, { height: panel.scrollHeight + 'px', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
-      else if (reduce.matches) panel.hidden = true;
-      else panel.animate([{ height: panel.scrollHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.65,.05,.25,1)' }).onfinish = () => { panel.hidden = true; };
-    });
-    cat.addEventListener('click', e => {
-      const row = e.target.closest('.imap-cat-row'); if (!row) return;
-      if (filter !== 'all') root.querySelector('.imap-filter [data-cat=all]').click();
-      const i = Number(row.dataset.i);
-      root.querySelector('.imap-inner').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
-      setTimeout(() => ctl.go(i, i > ctl.index ? 1 : -1), reduce.matches ? 0 : 450);
-    });
     new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(el);
     document.addEventListener('rpc:language', () => {
-      cat.querySelector('.imap-cat-list').innerHTML = catRows();
       root.querySelectorAll('.imap-filter [data-cat]:not([data-cat=all])').forEach(b => { b.textContent = CATEGORY[b.dataset.cat]?.[lang()] || b.dataset.cat; });
       show(ctl.index, null, 1, true);
     });

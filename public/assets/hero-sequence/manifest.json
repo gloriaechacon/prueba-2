@@ -1,5 +1,5 @@
 {
- "source": "Desktop: supplied utah-losa-desktop.mp4; mobile: existing Blender sequence",
+ "source": "Supplied utah-losa-desktop.mp4 and utah-losa-mobile.mp4",
  "progress_formula": "frame i (1-based) shows scroll progress (i-1)/(frames-1)",
  "door": {
   "opens_from": 0.85,
@@ -45,17 +45,17 @@
     }
    ],
    "source_duration_seconds": 7.93,
-   "preview_duration_seconds": 6.93,
-   "scroll_distance_factor": 0.8738965952080706
+   "preview_duration_seconds": 4,
+   "scroll_distance_factor": 0.5044136191677175
   },
   "mobile": {
    "frames": 100,
    "width": 1080,
    "height": 1920,
    "path": "mobile/frame_0001.webp ... mobile/frame_0100.webp",
-   "quality": 65,
-   "total_bytes": 10038574,
-   "total_mb": 9.57,
+   "quality": 75,
+   "total_bytes": 7090442,
+   "total_mb": 6.76,
    "budget_mb": 10,
    "within_budget": true,
    "quality_notes": [],
@@ -85,7 +85,10 @@
      "progress": 1.0,
      "frame": 100
     }
-   ]
+   ],
+   "source_duration_seconds": 7.93,
+   "preview_duration_seconds": 4,
+   "scroll_distance_factor": 0.5044136191677175
   }
  }
 }

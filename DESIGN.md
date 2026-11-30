@@ -241,3 +241,6 @@ Arrival destinations use a dark bottom-to-top fading hover and keyboard-focus su
 ### Four sizes across the site — 2026-11-30 (supersedes earlier scales)
 
 `public/type-scale-four.css` now applies to all six main routes and the embedded Lots map. Keep Cormorant Garamond for headings and Manrope for reading and controls. Only four sizes per viewport: support/navigation/controls 1rem (16px), body 1.125rem (18px), section/card titles 1.75rem (28px), primary headings 3rem (48px). Primary headings become 2.25rem (36px) at 760px and below. No smaller mobile lettering. Hierarchy also uses weight, spacing and font family. Closing hero copy is “Welcome to / Rainbow Park Collection”; the middle beat has been removed.
+
+### Review refinements and mobile hero — 2026-11-30
+Except Lots, heading levels are now 60/36px desktop and 44/32px mobile, with 18px reading and 16px support unchanged. Investment references live inside each card; more than two expand inline. Filtered map points are light gray and disabled. House choice cards are compact. Both supplied Utah videos are complete image sequences; the approach uses a four-second-equivalent scroll distance. Mobile uses 100 vertical 1080x1920 WebP frames, quality 75, within the 10 MiB budget.

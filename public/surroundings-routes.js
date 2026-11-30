@@ -41,6 +41,13 @@
   }
 
   const MAPS = {"rainbow":"https://www.google.com/maps/search/?api=1&query=29.148212%2C-82.379192","wec":"https://www.google.com/maps/search/?api=1&query=World+Equestrian+Center+Ocala+FL","downtown":"https://www.google.com/maps/search/?api=1&query=Downtown+Ocala+FL","nature":"https://www.google.com/maps/search/?api=1&query=Rainbow+Springs+State+Park+FL","classic":"https://www.google.com/maps/search/?api=1&query=Classic+Mile+Training+Center+Ocala+FL","airport":"https://www.google.com/maps/search/?api=1&query=Ocala+International+Airport+FL"};
+  const OFFICIAL = {
+    wec: 'https://worldequestriancenter.com/ocala-fl/',
+    airport: 'https://www.ocalafl.gov/government/city-departments-i-z/ocala-international-airport',
+    nature: 'https://www.floridastateparks.org/parks-and-trails/rainbow-springs-state-park',
+    downtown: 'https://www.ocalafl.gov/government/city-departments-a-h/growth-management/cra-special-districts/downtown-development-district'
+  };
+  const WEB = {en:'Visit official website',es:'Visitar sitio oficial',pt:'Visitar site oficial'};
   const GM = { en: 'View on Google Maps', es: 'Ver en Google Maps', pt: 'Ver no Google Maps' };
   function attach(entry) {
     if (!data || entry.done) return;
@@ -113,6 +120,7 @@
           <div>${ICON.pin}<strong>${has ? km(d.roadKm) : '—'}</strong><small>${s.dist}</small></div>
         </div>
         ${passHost ? `<a class="btn btn--primary btn--block route-pass-go" href="${MAPS[active] || MAPS.rainbow}" target="_blank" rel="noopener"><span>${GM[lang()] || GM.en}</span><b aria-hidden="true">↗</b></a>` : `<button type="button" class="btn btn--primary btn--block route-pass-go"><span>${s.explore}</span><b aria-hidden="true">→</b></button>`}
+        ${passHost && OFFICIAL[active] ? `<a class="btn btn--secondary btn--block route-pass-website" href="${OFFICIAL[active]}" target="_blank" rel="noopener"><span>${WEB[lang()] || WEB.en}</span></a>` : ''}
         `;
     }
     function wire() {

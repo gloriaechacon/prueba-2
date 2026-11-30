@@ -90,3 +90,7 @@ html[lang] body[data-type-scale="four"]:not(#rp-type) .region-place span {min-wi
  html body[data-type-scale="four"] .final-menu .mobile-menu-icon{display:flex}
  html body[data-type-scale="four"] .final-menu .mobile-menu-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+
+/* Reviewed middle ground: stronger headings, same four levels, Lots unchanged. */
+body[data-type-scale="four"]:not([data-page="lotes"]):not(.embedded-lotes2){--type-large:3.75rem;--type-medium:2.25rem}
+@media(max-width:760px){body[data-type-scale="four"]:not([data-page="lotes"]):not(.embedded-lotes2){--type-large:2.75rem;--type-medium:2rem}}

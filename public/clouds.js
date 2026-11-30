@@ -57,7 +57,7 @@
       });
     });
     const ambient = [[-18,48,62,23,-1,.22],[62,16,55,28,1,.3],[72,67,42,18,1,.18]];
-    if (opening) ambient.push([-30,23,88,48,-1,.55], [54,3,79,43,1,.52], [76,38,62,57,1,.50], [-34,67,71,36,-1,.42]);
+    if (opening) ambient.push([-30,23,88,48,-1,.65], [54,3,79,43,1,.62], [76,38,62,57,1,.60], [-34,67,71,36,-1,.42]);
     for (const [x,y,w,h,side,op] of ambient) {
       const el=document.createElement('div'); el.className='rp-cloud'; el.innerHTML=cloudSVG(uid+15); layer.append(el);
       clouds.push({el,ambient:true,x,y,w,h,side,op,speed:.8});

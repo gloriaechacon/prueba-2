@@ -1,0 +1,40 @@
+/* November 30: more compact reading, references beside their evidence. */
+.surroundings-portal .portal-line--left{left:18%}
+.surroundings-portal .portal-line--right{right:18%}
+body.final-detail[data-page=entorno] .entorno-next{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:24px}
+.entorno-next h2{max-width:28ch;margin:0}
+.route-pass-website{width:100%;box-sizing:border-box;background:var(--c-paper)!important;color:var(--c-ink)!important;border:1px solid var(--c-line-mid)!important}
+.route-pass-go,.route-pass-website{min-height:52px;justify-content:center}
+.ifig .ifig-inner{min-height:0;max-height:none;max-width:1500px;margin-inline:auto;grid-template-rows:auto auto auto auto;padding-block:40px;gap:24px}
+.ifig .ifig-track{height:460px;min-height:460px}
+.ifig .ifig-copy{justify-content:center}
+.ifig .ifig-meta{align-items:start;gap:20px}
+html[lang] body[data-type-scale="four"]:not(#rp-type) .ifig .ifig-period{font:var(--t-body)!important}
+.ifig-reference{display:block;max-width:65ch;color:var(--if-accent);text-decoration:underline;text-underline-offset:.2em;font:var(--t-small)!important}
+.imap .imap-body{height:auto;min-height:580px;grid-template-columns:minmax(0,1.45fr) minmax(380px,1fr)}
+.imap .imap-card{overflow:visible}
+.imap .imap-slide{overflow:visible}
+.imap .imap-slide.is-leaving{position:absolute;inset:0}
+.imap-references{margin-top:12px;border-top:1px solid var(--if-rule,var(--c-line-mid));padding-top:16px}
+.imap-references summary{cursor:pointer;text-decoration:underline;text-underline-offset:.2em;min-height:44px}
+.imap-references>div{display:grid;gap:12px;margin-top:10px}
+.imap-references a{color:var(--inv-gold)!important;font:var(--t-small)!important;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.imap .imap-pin.is-filtered-out span{background:#d5d7d5!important;color:#858b86!important;border-color:#eceeec!important;box-shadow:none;cursor:default}
+.imap .imap-pin.is-filtered-out{pointer-events:none!important}
+html[lang] body[data-type-scale="four"]:not(#rp-type) .leaflet-control-zoom a{display:flex!important;align-items:center;justify-content:center;width:44px!important;height:44px!important;padding:0!important;box-sizing:border-box;line-height:1!important}
+html[lang] body[data-type-scale="four"]:not(#rp-type) .leaflet-control-zoom a span{display:block;line-height:1!important;transform:translateY(-1px)}
+.hm-select .hm-cards{height:400px;max-width:1200px;width:100%;margin-inline:auto}
+.hm-select .hm-card{flex-grow:1}
+.hm-select .hm-card-go{max-height:80px;opacity:1;transform:none}
+@media(max-width:860px){
+ .surroundings-portal .portal-line--left{left:10%}
+ .surroundings-portal .portal-line--right{right:10%}
+ .ifig .ifig-inner{grid-template-rows:auto auto auto auto;grid-template-columns:auto minmax(0,1fr) auto;padding-block:28px}
+ .ifig .ifig-track{height:650px;min-height:650px}
+ .ifig .ifig-meta{gap:10px}
+ .imap .imap-body{grid-template-columns:1fr;grid-template-rows:360px auto;min-height:0}
+ .imap .imap-card{padding-bottom:32px}
+ .hm-select .hm-cards{height:auto;max-width:600px}
+ .hm-select .hm-card,.hm-select .hm-card[data-active=true]{height:310px;flex:none}
+}
+.hm-select .hm-card-info{bottom:48px}
