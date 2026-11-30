@@ -66,6 +66,11 @@ export async function createViewer(host, id, opts = {}) {
           material.emissive.set('#ffffff'); material.emissiveIntensity=.35;
           material.metalness=0; material.roughness=.48; material.side=THREE.DoubleSide;
         }
+        if (material.name === 'Bell clean plaster') {
+          material.color.set('#f4f1eb'); material.map=null; material.lightMap=null;
+          material.emissive.set('#f4f1eb'); material.emissiveIntensity=.18;
+          material.roughness=.82; material.metalness=0; material.side=THREE.DoubleSide;
+        }
         if (material.name === '70006203') node.visible = false;
         material.needsUpdate = true;
       }

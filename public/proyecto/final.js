@@ -27,7 +27,7 @@
   menu.onclick=()=>{const lang=document.documentElement.lang.slice(0,2);close.setAttribute('aria-label',({es:'Cerrar menú',pt:'Fechar menu'})[lang]||'Close menu');drawer.append(links);drawer.showModal();menu.setAttribute('aria-expanded','true');close.focus();};
   close.onclick=()=>drawer.close();drawer.onclick=e=>{if(e.target===drawer&&e.clientX>=drawer.getBoundingClientRect().right)drawer.close();};
   drawer.addEventListener('close',()=>{slot.after(links);menu.setAttribute('aria-expanded','false');if(menu.offsetWidth)menu.focus({preventScroll:true});});
-  matchMedia('(max-width:1100px)').addEventListener('change',e=>{if(!e.matches&&drawer.open)drawer.close();});
+  matchMedia('(max-width:1400px)').addEventListener('change',e=>{if(!e.matches&&drawer.open)drawer.close();});
   new ResizeObserver(()=>document.documentElement.style.setProperty('--nav-height',nav.getBoundingClientRect().height+'px')).observe(nav);
  }
  function linkPage(key){return '/proyecto/'+key+'/';}

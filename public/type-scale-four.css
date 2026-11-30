@@ -1,13 +1,13 @@
-/* Four-role pilot: Home and Lots only. Shared typography elsewhere is unchanged. */
+/* Site-wide four-size scale: support 16, reading 18, title 28, display 48 (36 mobile). */
 body[data-type-scale="four"],body.embedded-lotes2 {
-  --type-large:72px;
-  --type-medium:36px;
+  --type-large:3rem;
+  --type-medium:1.75rem;
   --t-display:300 var(--type-large)/1.05 var(--font-display);
   --t-title:400 var(--type-medium)/1.15 var(--font-display);
-  --t-body:400 16px/1.6 var(--font-sans);
-  --t-small:400 14px/1.5 var(--font-sans);
-  --t-label:500 14px/1.4 var(--font-sans);
-  --t-button:500 16px/1.3 var(--font-sans);
+  --t-body:400 1.125rem/1.6 var(--font-sans);
+  --t-small:400 1rem/1.5 var(--font-sans);
+  --t-label:500 1rem/1.4 var(--font-sans);
+  --t-button:500 1rem/1.3 var(--font-sans);
   --t-label-track:.08em;
   --t-button-track:0;
   --t-display-track:-.025em;
@@ -43,7 +43,7 @@ html[lang] body.embedded-lotes2:not(#rp-type) .zone-collection-pin span {
 body.embedded-lotes2 .lx-seg {max-width:calc(100% - 24px);flex-wrap:wrap}
 body.embedded-lotes2 .lx-seg-group {flex-wrap:wrap}
 @media(max-width:760px) {
-  body[data-type-scale="four"],body.embedded-lotes2 {--type-large:44px;--type-medium:28px}
+  body[data-type-scale="four"],body.embedded-lotes2 {--type-large:2.25rem;--type-medium:1.75rem}
 }
 
 html[lang] body[data-type-scale="four"]:not(#rp-type) .ifig-kicker {font:var(--t-label)!important;letter-spacing:var(--t-label-track)!important}
@@ -59,4 +59,34 @@ body[data-type-scale="four"] .final-nav {column-gap:16px}
   body[data-type-scale="four"] .final-nav .final-menu {grid-column:1;grid-row:2;justify-self:start}
   body[data-type-scale="four"] .final-nav .rpc-language-control {grid-column:2;grid-row:2;justify-self:end}
   body[data-type-scale="four"] .final-nav #final-links {grid-column:1/-1;grid-row:3}
+}
+
+/* The closing welcome stays inside the viewport in all three languages. */
+body[data-type-scale="four"] .arrival-beat[data-beat="2"] .arrival-line--right {
+  left:var(--arrival-gutter);white-space:normal;text-wrap:balance;
+}
+body[data-type-scale="four"] .arrival-beat[data-beat="2"] .arrival-line--right em {display:block}
+
+/* Replace legacy per-page overrides; every text role uses these four sizes. */
+html[lang] body[data-type-scale="four"]:not(#rp-type) :is(.final-nav .final-brand span,.imap-cat-title) {font:var(--t-title)!important}
+html[lang] body[data-type-scale="four"]:not(#rp-type) :is(.final-nav .final-brand small,.imap-cat-sub,.imap-cat,.idos-group,.idos-fold-sum .t-small,.imap-filter button,.rp-palette-chev) {font-size:1rem!important;line-height:1.4!important;letter-spacing:.02em!important}
+html[lang] body[data-type-scale="four"]:not(#rp-type) .imap-metric {font:var(--t-display)!important}
+html[lang] body[data-type-scale="four"]:not(#rp-type) svg text {font-size:1rem!important}
+@media(max-width:700px){
+ html body[data-type-scale="four"] .final-nav{grid-template-rows:64px 44px}
+ html body[data-type-scale="four"] .final-nav .final-brand{gap:5px}
+ html body[data-type-scale="four"] .final-nav.final-nav .final-fraga{width:68px;padding-left:6px}
+}
+
+/* Map annotations are readable text too, not an exception to the scale. */
+html[lang] body[data-type-scale="four"]:not(#rp-type) .leaflet-container :is(span,strong,b,small,a,div) {font-size:1rem!important;line-height:1.4!important}
+html[lang] body[data-type-scale="four"]:not(#rp-type) .leaflet-control-zoom :is(a,span) {font-size:1.75rem!important;line-height:44px!important}
+html[lang] body[data-type-scale="four"]:not(#rp-type) .region-place span {min-width:140px;max-width:185px}
+
+/* Keep readable navigation at laptop widths instead of clipping long translations. */
+@media(min-width:701px) and (max-width:1400px){
+ html body[data-type-scale="four"] .final-nav #final-links{display:none}
+ html body[data-type-scale="four"] .final-nav .final-menu{display:grid;place-items:center;margin-left:auto;width:44px;height:44px;padding:0!important;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit}
+ html body[data-type-scale="four"] .final-menu .mobile-menu-icon{display:flex}
+ html body[data-type-scale="four"] .final-menu .mobile-menu-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }

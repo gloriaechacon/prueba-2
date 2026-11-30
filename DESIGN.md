@@ -236,3 +236,8 @@ Arrival destinations use a dark bottom-to-top fading hover and keyboard-focus su
 ### Home and Lots typography pilot — 2026-11-26
 
 `public/type-scale-four.css` overrides the legacy six styles only on Home, Lots and its `embedded-lotes2` map. Cormorant Garamond and Manrope are retained. Desktop: opening titles/key figures 72px; section/card titles 36px; reading/forms/actions 16px; navigation/labels/notes 14px. At 760px and below the two title levels become 44px and 28px; reading and support stay 16px and 14px. All other pages retain their existing typography pending review.
+
+
+### Four sizes across the site — 2026-11-30 (supersedes earlier scales)
+
+`public/type-scale-four.css` now applies to all six main routes and the embedded Lots map. Keep Cormorant Garamond for headings and Manrope for reading and controls. Only four sizes per viewport: support/navigation/controls 1rem (16px), body 1.125rem (18px), section/card titles 1.75rem (28px), primary headings 3rem (48px). Primary headings become 2.25rem (36px) at 760px and below. No smaller mobile lettering. Hierarchy also uses weight, spacing and font family. Closing hero copy is “Welcome to / Rainbow Park Collection”; the middle beat has been removed.

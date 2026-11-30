@@ -185,7 +185,7 @@
     const sceneEl = arrival.querySelector('.arrival-scene');
     const poster = arrival.querySelector('.arrival-poster');
     const intro = arrival.querySelector('.arrival-intro');
-    const beats = [...arrival.querySelectorAll('.arrival-beat')];
+    const beats = [0, 1, 2].map(i => arrival.querySelector(`[data-beat="${i}"]`));
     const lines = b => b.querySelectorAll('.arrival-line');
     const inners = b => b.querySelectorAll('.arrival-line > span');
     const footer = arrival.querySelector('.arrival-footer');
@@ -210,7 +210,7 @@
     }).then(() => { sceneEl.classList.add('is-live'); window.__arrivalReady = true; })
       .catch(error => { console.info('Hero sequence unavailable; showing the poster.', error?.message || ''); posterZoom = true; sceneEl.classList.remove('is-live'); });
 
-    const showBeat = p => beats.forEach((b,i) => { b.style.visibility = (i === 0 ? p < .25 : i === 1 ? p >= .29 && p < .63 : p >= .82) ? 'visible' : 'hidden'; });
+    const showBeat = p => beats.forEach((b,i) => { if (!b) return; b.style.visibility = (i === 0 ? p < .25 : i === 1 ? p >= .29 && p < .63 : p >= .82) ? 'visible' : 'hidden'; });
     showBeat(0);
     const tl = gsap.timeline({
       defaults: { ease: 'power2.inOut' },

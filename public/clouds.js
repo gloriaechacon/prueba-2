@@ -41,11 +41,13 @@
     track = track || stage.closest('section') || stage;
     // For every line: a dense core behind the words plus two softer satellites (parallax at other speeds).
     const clouds = [];
+    const opening = stage.closest('.arrival') !== null;
     lines.forEach((line, li) => {
       const side = li % 2 === 0 ? -1 : 1;              // first line parts left, second right
       [{ k: 'core', w: 1.7, h: 2.6, dx: -.14, dy: -.55, speed: 1, op: .48 },
        { k: 'back', w: .72, h: 1.5, dx: side < 0 ? -.34 : .62, dy: -.62, speed: .65, op: .28 },
        { k: 'lift', w: .62, h: 1.2, dx: side < 0 ? .55 : -.22, dy: .22, speed: 1.35, op: .24 }].forEach((c, ci) => {
+        if (opening) { c.op *= 1.18; c.w *= 1.12; }
         const el = document.createElement('div');
         el.className = 'rp-cloud rp-cloud--' + c.k;
         el.innerHTML = cloudSVG(li * 7 + ci * 3 + 3);
@@ -54,7 +56,9 @@
         clouds.push({ el, line, side, ...c });
       });
     });
-    for (const [x,y,w,h,side,op] of [[-18,48,62,23,-1,.22],[62,16,55,28,1,.3],[72,67,42,18,1,.18]]) {
+    const ambient = [[-18,48,62,23,-1,.22],[62,16,55,28,1,.3],[72,67,42,18,1,.18]];
+    if (opening) ambient.push([-30,23,88,48,-1,.55], [54,3,79,43,1,.52], [76,38,62,57,1,.50], [-34,67,71,36,-1,.42]);
+    for (const [x,y,w,h,side,op] of ambient) {
       const el=document.createElement('div'); el.className='rp-cloud'; el.innerHTML=cloudSVG(uid+15); layer.append(el);
       clouds.push({el,ambient:true,x,y,w,h,side,op,speed:.8});
     }
