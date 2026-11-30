@@ -4,7 +4,7 @@
    is missing the nearest loaded one is drawn, so fast scrolling never flashes empty.
    The three.js hero (arrival-3d.js, hero-path.js) stays in the repo as a fallback and is not loaded.
    SEQUENCE_VERSION busts the cache of the manifest and frames; keep it in sync with index.html. */
-const SEQUENCE_VERSION = 'losa20261126';
+const SEQUENCE_VERSION = 'desktop20261130';
 export async function mountSequence(host, { variant } = {}) {
   const manifest = await fetch('/assets/hero-sequence/manifest.json?v=' + SEQUENCE_VERSION).then(r => r.json());
   const v = manifest.variants[variant] || manifest.variants.desktop;

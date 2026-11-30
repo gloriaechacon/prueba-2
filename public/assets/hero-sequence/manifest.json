@@ -1,5 +1,5 @@
 {
- "source": "utah-exterior-v2.glb + hero-path.js (Blender Cycles render)",
+ "source": "Desktop: supplied utah-losa-desktop.mp4; mobile: existing Blender sequence",
  "progress_formula": "frame i (1-based) shows scroll progress (i-1)/(frames-1)",
  "door": {
   "opens_from": 0.85,
@@ -11,9 +11,9 @@
    "width": 1920,
    "height": 1080,
    "path": "desktop/frame_0001.webp ... desktop/frame_0150.webp",
-   "quality": 58,
-   "total_bytes": 15240916,
-   "total_mb": 14.53,
+   "quality": 75,
+   "total_bytes": 15111486,
+   "total_mb": 14.41,
    "budget_mb": 15,
    "within_budget": true,
    "quality_notes": [],
@@ -43,7 +43,10 @@
      "progress": 1.0,
      "frame": 150
     }
-   ]
+   ],
+   "source_duration_seconds": 7.93,
+   "preview_duration_seconds": 6.93,
+   "scroll_distance_factor": 0.8738965952080706
   },
   "mobile": {
    "frames": 100,
