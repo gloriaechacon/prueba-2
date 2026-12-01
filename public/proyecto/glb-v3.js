@@ -1,3 +1,4 @@
+import { refineHouseMaterials, replaceUtahCar } from '/proyecto/house-finish-materials.js?v=finishes20261201';
 /* House models v3 (Blender): standard glTF with Draco, WebP textures, AO and a baked lightmap on
    TEXCOORD_1. The site's own reader (utah/model-loader.js) cannot open them, so these go through
    three.js GLTFLoader + DRACOLoader (report.md, "Integración"). Used only by proyecto/viewer.js
@@ -52,6 +53,8 @@ export async function loadV3(url) {
     o.receiveShadow = !nativePlan;
   });
   if (nativePlan && /utah-plan-v4\.glb/.test(url)) repairUtahPlanMaterials(model);
+  refineHouseMaterials(model, url);
+  if (/utah-plan-v4/.test(url)) await replaceUtahCar(model, getLoader());
   // GLTFLoader keeps node extras in userData, so extras.roof drives the cut exactly as before.
   return { model, lit, metadata };
 }

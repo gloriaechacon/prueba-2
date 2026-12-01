@@ -124,3 +124,8 @@ html[lang] body:not(#rp-type) .lx-gallery .lxg-close{position:absolute;right:16p
  html[lang] body:not(#rp-type):not(#mobile-controls) :is(.ifig,.imap) .rp-arrow-label{position:static!important;transform:none!important;width:auto!important;inset:auto!important;color:inherit!important}
  html[lang] body:not(#rp-type):not(#mobile-controls) :is(.ifig,.imap) .rp-arrow-word{color:inherit!important}
 }
+
+/* Desktop gallery hierarchy and intrinsic button label alignment. */
+html body .lx-gallery .lxg-head{flex-direction:column;align-items:flex-start;gap:12px}
+html body .lx-gallery .lxg-head h2{margin:0}
+html body .route-pass-website>span{position:static!important;transform:none!important;margin:0!important;align-self:center;line-height:1.3!important}

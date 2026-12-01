@@ -12,5 +12,5 @@ for key in ['extensionsUsed','extensionsRequired']:
 parts=[];off=0
 for i,v in enumerate(j['bufferViews']):
  x=replace.get(i,raw[v.get('byteOffset',0):v.get('byteOffset',0)+v['byteLength']]);v['byteOffset']=off;v['byteLength']=len(x);x+=b'\0'*((-len(x))%4);off+=len(x);parts.append(x)
-raw=b''.join(parts);j['buffers'][0]['byteLength']=len(raw);j['asset']['extras']={'rainbowPark':{'bakedColor':True,'referenceStyle':'Bell closed interior doors; clean plaster, 2026-11-30'}}
+raw=b''.join(parts);j['buffers'][0]['byteLength']=len(raw);j['asset']['extras']={'rainbowPark':{'bakedColor':True,'referenceStyle':'Bell baked furnishings, Utah timber and concrete, mahogany entrance, CC0 sedan; 2026-12-01'}}
 s=json.dumps(j,separators=(',',':')).encode();s+=b' '*((-len(s))%4);p.write_bytes(struct.pack('<III',0x46546c67,2,28+len(s)+len(raw))+struct.pack('<II',len(s),0x4e4f534a)+s+struct.pack('<II',len(raw),0x004e4942)+raw);print(p.stat().st_size)
