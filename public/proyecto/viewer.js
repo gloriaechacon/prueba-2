@@ -4,7 +4,7 @@ import {loadHouse, daylight} from '/utah/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {createSceneRenderer, addHouseStage} from '/exterior-atmosphere.js';
 import {compileInSlices} from '/three-compile.js';
-import {isV3, loadV3, balanceLights} from '/proyecto/glb-v3.js?v=utahmatch20261201';
+import {isV3, loadV3, balanceLights} from '/proyecto/glb-v3.js?v=site20261201';
 
 export async function createViewer(host, id, opts = {}) {
   const scene = new THREE.Scene();
@@ -99,7 +99,7 @@ export async function createViewer(host, id, opts = {}) {
     planCamera.distance = [8, 45];
     planCamera.panLimit = { x: [-8, 8], z: [-8, 8] };
   } else if (id === 'utah' || (id === 'bell' && !bellPlan)) {
-    ({ model: lot } = await loadV3('/'+id+'/'+id+'-lot-v4.glb?v=5'));
+    ({ model: lot } = await loadV3('/'+id+'/'+id+'-lot-v4.glb?v=site20261201'));
     scene.add(lot);
     ground.visible = false;
   }

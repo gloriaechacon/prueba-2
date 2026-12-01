@@ -18,7 +18,7 @@ export async function mountSequence(host, { variant } = {}) {
   const ctx = canvas.getContext('2d', { alpha: false });
   // Keep compressed files, but only a small moving window of decoded pictures.
   const frames = new Map(), blobs = new Map(), pending = new Map();
-  const limit = variant === 'mobile' ? 7 : 9;
+  const limit = variant === 'mobile' ? 9 : 15;
   let progress = 0, drawn = -1, raf = 0, visible = true, pumping = false;
   const target = () => Math.round(progress * (n - 1));
   function trim() {
@@ -72,11 +72,11 @@ export async function mountSequence(host, { variant } = {}) {
   }
   const ready=load(0).then(()=>{draw();pump();});
   // Prefetch compressed WebP only, yielding between requests to leave navigation responsive.
-  ready.then(async()=>{for(let i=1;i<n;i++){try{await fetchFrame(i);}catch{}await new Promise(r=>setTimeout(r,30));}}).catch(()=>{});
+  ready.then(async()=>{let next=1; await Promise.all(Array.from({length:3},async()=>{while(next<n){const i=next++;try{await fetchFrame(i);}catch{}await new Promise(r=>setTimeout(r,8));}}));}).catch(()=>{});
   new ResizeObserver(()=>{drawn=-1;request();}).observe(host);
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible){drawn=-1;pump();request();}}).observe(host);
   return {manifest:v,door:manifest.door,ready,
-    setProgress(p){progress=Math.min(1,Math.max(0,p));pump();request();},
+    setProgress(p){progress=Math.min(1,Math.max(0,p));if(pending.size<3)load(target()).catch(()=>{});pump();request();},
     loaded:()=>frames.size
   };
 }

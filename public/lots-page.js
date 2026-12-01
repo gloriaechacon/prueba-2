@@ -215,7 +215,7 @@ if (select && panel) {
         const img = new Image(); img.src = base + it.file; img.alt = `${s.photo} ${gIndex + 1}`;
         if (it.hd) { const hd = new Image(); hd.decoding = 'async'; hd.src = base + it.hd; hd.decode().then(() => { if (img.isConnected) img.src = hd.src; }).catch(() => {}); }
         box.append(img);
-        zoomable(frame, box);
+        // Photos remain fitted; wheel and touch scroll never enlarge them.
         if (it.outline) {
           const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
           svg.setAttribute('viewBox', '0 0 1 1'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
@@ -223,7 +223,8 @@ if (select && panel) {
           svg.classList.toggle('is-on', outlineOn);
           box.append(svg);
         }
-        const fit = () => { if (img.naturalWidth) box.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight; };
+        const fit = () => { if (!img.naturalWidth) return; const w = frame.clientWidth, h = frame.clientHeight; const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight, 1); box.style.width = (img.naturalWidth * scale) + 'px'; box.style.height = (img.naturalHeight * scale) + 'px'; box.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight; };
+        const resize = new ResizeObserver(fit); resize.observe(frame); dispose = () => resize.disconnect();
         img.complete ? fit() : img.addEventListener('load', fit);
         frame.append(box);
         if (it.outline && outlineOn) requestAnimationFrame(() => requestAnimationFrame(() => box.querySelector('svg')?.classList.add('is-drawn')));
@@ -243,6 +244,7 @@ if (select && panel) {
   }
   function openGallery(fromImg) {
     gType = type; gIndex = mediaIndex;
+    if (gType === 'photo') { dlg.innerHTML = galleryHTML(); dlg.showModal(); gShow(0); return; }
     dlg.innerHTML = galleryHTML();
     if (fromImg) fromImg.style.viewTransitionName = 'lx-shared';
     const tr = vt(() => {
@@ -257,6 +259,7 @@ if (select && panel) {
     if (!dlg.open) return;
     ++galleryVersion;
     dlg.querySelector('.lxg-frame')?.getAnimations().forEach(a => a.cancel());
+    if (gType === 'photo') { dispose?.(); dispose = null; dlg.close(); return; }
     const thumb = media.querySelectorAll('.lx-thumb img')[gIndex] && gType === type ? media.querySelectorAll('.lx-thumb img')[gIndex] : media.querySelector('.lx-main-frame');
     const frame = dlg.querySelector('.lxg-frame'); if (frame) frame.style.viewTransitionName = 'lx-shared';
     const tr = vt(() => { if (frame) frame.style.viewTransitionName = ''; dispose?.(); dispose = null; dlg.close(); if (thumb) thumb.style.viewTransitionName = 'lx-shared'; });
