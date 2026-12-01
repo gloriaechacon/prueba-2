@@ -1,4 +1,4 @@
-import { refineHouseMaterials, replaceUtahCar, replaceBellExteriorDetails, repairUtahExterior } from '/proyecto/house-finish-materials.js?v=site20261201';
+import { refineHouseMaterials, replaceUtahCar, replaceBellExteriorDetails, repairUtahExterior } from '/proyecto/house-finish-materials.js?v=decor20261201';
 /* House models v3 (Blender): standard glTF with Draco, WebP textures, AO and a baked lightmap on
    TEXCOORD_1. The site's own reader (utah/model-loader.js) cannot open them, so these go through
    three.js GLTFLoader + DRACOLoader (report.md, "Integración"). Used only by proyecto/viewer.js
