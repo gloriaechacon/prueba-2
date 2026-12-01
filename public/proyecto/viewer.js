@@ -4,7 +4,7 @@ import {loadHouse, daylight} from '/utah/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {createSceneRenderer, addHouseStage} from '/exterior-atmosphere.js';
 import {compileInSlices} from '/three-compile.js';
-import {isV3, loadV3, balanceLights} from '/proyecto/glb-v3.js?v=finishes20261201';
+import {isV3, loadV3, balanceLights} from '/proyecto/glb-v3.js?v=utahmatch20261201';
 
 export async function createViewer(host, id, opts = {}) {
   const scene = new THREE.Scene();
@@ -71,11 +71,6 @@ export async function createViewer(host, id, opts = {}) {
           material.emissive.set('#ffffff'); material.emissiveIntensity=.35;
           material.metalness=0; material.roughness=.48; material.side=THREE.DoubleSide;
         }
-        if (material.name === 'Bell clean plaster') {
-          material.color.set('#f4f1eb'); material.map=null; material.lightMap=null;
-          material.emissive.set('#f4f1eb'); material.emissiveIntensity=.18;
-          material.roughness=.82; material.metalness=0; material.side=THREE.DoubleSide;
-        }
         if (/^Utah original furniture/.test(material.name)) {
           material.side=THREE.DoubleSide;material.lightMap=null;material.aoMap=null;
           if (/Texture 31|70006203/.test(material.name)) {
@@ -137,13 +132,16 @@ export async function createViewer(host, id, opts = {}) {
   renderer.domElement.setAttribute('role', 'img');
   const disposeDaylight = daylight(scene, renderer);
   if (bellPlan) {
-    scene.environmentIntensity = .45;
-    scene.traverse(light => { if (light.isLight) light.intensity *= .12; });
+    // Match Utah's neutral fill and environment on all unbaked finishes.
+    const fill = new THREE.HemisphereLight(0xffffff, 0xb9ac99, .85);
+    fill.userData.unbakedFill = true; scene.add(fill);
+    scene.environmentIntensity = .65;
+    scene.traverse(light => { if (light.isLight && !light.userData.unbakedFill) light.intensity *= .15; });
   } else if (planCamera && lit) {
     scene.traverse(o => { if (o.isLight && !o.userData.unbakedFill) o.intensity *= .15; });
     scene.environmentIntensity = .65;
   } else balanceLights(scene, lit);
-  renderer.toneMappingExposure = planCamera ? 1 : 1.08;
+  renderer.toneMappingExposure = (planCamera || bellPlan) ? 1 : 1.08;
   const roofNodes = [];
   model.traverse(node => {if(node.userData.roof === true) roofNodes.push(node)});
   let compiled = false;
