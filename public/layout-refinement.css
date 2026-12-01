@@ -72,3 +72,11 @@ html body .site-drawer #final-links a{margin:0!important;width:100%;box-sizing:b
 .references-dialog a{display:block;padding:16px 0;border-top:1px solid var(--c-line);font:var(--t-body)!important;color:inherit;text-decoration:underline}
 .imap-reference-open{background:transparent;color:var(--inv-gold);border:1px solid currentColor;min-height:44px;padding:10px 16px;cursor:pointer}
 .imap .imap-slide{justify-content:flex-start}
+
+/* Wider financial cards on Home and Investment: references fit the same composition. */
+@media(min-width:861px){
+ .ifig .ifig-viewport,.ifig .ifig-stagewrap{--peek:clamp(18px,2vw,32px);--side:80px}
+ .ifig .ifig-card{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .ifig .ifig-meta>div:first-child{flex:1;min-width:0}
+ .ifig .ifig-status{max-width:25ch;flex:0 0 25%}
+}

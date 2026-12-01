@@ -41,7 +41,12 @@ export async function createViewer(host, id, opts = {}) {
         if (node.userData.source === 'R/19_Sin+título (44)') node.visible = false;
       });
       kitchen.traverse(node => { if (node.isMesh) node.layers.enable(1); });
+      kitchen.traverse(node=>{if(!node.isMesh)return;for(const material of [].concat(node.material)){if(/brushed refrigerator/i.test(material.name)){material.color.set('#b8bec4');material.metalness=.92;material.roughness=.25;material.envMapIntensity=1.5;material.needsUpdate=true;}}});
       model.add(kitchen);
+      const {model: sanitary}=await loadV3('/utah/utah-toilets-v4.glb?v=furniture20261201');
+      model.traverse(node=>{if(/VASO.*SANITARIO/i.test(node.name))node.visible=false;});
+      sanitary.traverse(node=>{if(node.isMesh){node.layers.enable(1);node.castShadow=false;node.receiveShadow=false;}});
+      model.add(sanitary);
       // New solids have no old irradiance atlas; give them their own soft fill.
       const kitchenFill = new THREE.HemisphereLight(0xffffff, 0xb9ac99, .85);
       kitchenFill.layers.set(1);
@@ -70,6 +75,13 @@ export async function createViewer(host, id, opts = {}) {
           material.color.set('#f4f1eb'); material.map=null; material.lightMap=null;
           material.emissive.set('#f4f1eb'); material.emissiveIntensity=.18;
           material.roughness=.82; material.metalness=0; material.side=THREE.DoubleSide;
+        }
+        if (/^Utah original furniture/.test(material.name)) {
+          material.side=THREE.DoubleSide;material.lightMap=null;material.aoMap=null;
+          if (/Texture 31|70006203/.test(material.name)) {
+            material.emissiveMap=material.map;material.emissive.set('#ffffff');material.emissiveIntensity=.65;
+            material.roughness=.95;material.metalness=0;
+          }
         }
         if (material.name === '70006203') node.visible = false;
         material.needsUpdate = true;
