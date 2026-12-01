@@ -5,7 +5,7 @@ body.final-detail[data-page=entorno] .entorno-next{display:flex!important;flex-d
 .entorno-next h2{max-width:28ch;margin:0}
 .route-pass-website{width:100%;box-sizing:border-box;background:var(--c-paper)!important;color:var(--c-ink)!important;border:1px solid var(--c-line-mid)!important}
 .route-pass-go,.route-pass-website{min-height:52px;justify-content:center}
-.ifig .ifig-inner{min-height:0;max-height:none;max-width:1500px;margin-inline:auto;grid-template-rows:auto auto auto auto;padding-block:40px;gap:24px}
+.ifig .ifig-inner{min-height:0;max-height:none;max-width:none;margin-inline:auto;grid-template-rows:auto auto auto auto;padding-block:40px;gap:24px}
 .ifig .ifig-track{height:460px;min-height:460px}
 .ifig .ifig-copy{justify-content:center}
 .ifig .ifig-meta{align-items:start;gap:20px}
@@ -80,3 +80,5 @@ html body .site-drawer #final-links a{margin:0!important;width:100%;box-sizing:b
  .ifig .ifig-meta>div:first-child{flex:1;min-width:0}
  .ifig .ifig-status{max-width:25ch;flex:0 0 25%}
 }
+
+@media(min-width:861px){.final-home .ifig .ifig-inner{padding-inline:6vw}}

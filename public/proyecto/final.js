@@ -22,12 +22,42 @@
  const nav=document.querySelector('.final-nav'),menu=nav?.querySelector('.final-menu');
  const links=nav?.querySelector('#final-links');
  if(menu&&links){
-  const drawer=document.createElement('dialog'),close=document.createElement('button'),slot=document.createComment('navigation');
-  drawer.className='site-drawer';drawer.setAttribute('aria-label','Menu');close.type='button';close.className='drawer-close';close.textContent='×';drawer.append(close);document.body.append(drawer);links.before(slot);
-  menu.onclick=()=>{const lang=document.documentElement.lang.slice(0,2);close.setAttribute('aria-label',({es:'Cerrar menú',pt:'Fechar menu'})[lang]||'Close menu');drawer.append(links);drawer.showModal();menu.setAttribute('aria-expanded','true');close.focus();};
-  close.onclick=()=>drawer.close();drawer.onclick=e=>{if(e.target===drawer&&e.clientX>=drawer.getBoundingClientRect().right)drawer.close();};
-  drawer.addEventListener('close',()=>{slot.after(links);menu.setAttribute('aria-expanded','false');if(menu.offsetWidth)menu.focus({preventScroll:true});});
-  matchMedia('(max-width:1400px)').addEventListener('change',e=>{if(!e.matches&&drawer.open)drawer.close();});
+  nav.classList.add('rpc-header');
+  function navigationLabels(){
+    const language=document.documentElement.lang.slice(0,2),names={en:['Home','Lots','Surroundings','Investment','House models','Contact'],es:['Inicio','Lotes','Entorno','Inversión','Modelos de casas','Contacto'],pt:['Início','Lotes','Entorno','Investimento','Modelos de casas','Contato']}[language]||['Home','Lots','Surroundings','Investment','House models','Contact'];
+    links.querySelectorAll('a').forEach((a,i)=>{a.dataset.noTranslate='';if(names[i])a.textContent=names[i];});
+  }
+  document.addEventListener('rpc:language',navigationLabels);navigationLabels();
+
+  const partner=nav.querySelector('.final-fraga'),signature=document.createElement('div');
+  signature.className='rpc-signature';signature.innerHTML='<span data-no-translate>BY</span>';
+  if(partner){partner.before(signature);signature.append(partner);}
+  menu.type='button';menu.setAttribute('aria-controls','final-links');
+  const label=menu.querySelector('.mobile-menu-label');
+  const footer=document.createElement('p');footer.className='rpc-menu-location';footer.textContent='Ocala, Florida';footer.dataset.noTranslate='';links.append(footer);
+  const collapsed=matchMedia('(max-width:1400px)');let opened=false,previousOverflow='';
+  const regions=[...document.body.children].filter(e=>e!==nav&&['MAIN','FOOTER'].includes(e.tagName));
+  function setOpen(value){
+    opened=value;nav.classList.toggle('rpc-menu-open',opened);menu.setAttribute('aria-expanded',String(opened));
+    menu.setAttribute('aria-label',opened?'Close menu':'Open menu');
+    if(opened){previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';}
+    else document.body.style.overflow=previousOverflow;
+    regions.forEach(e=>{e.inert=opened;});
+  }
+  menu.onclick=()=>setOpen(!opened);
+  nav.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){setOpen(false);nav.querySelector('.rpc-language-picker')?.removeAttribute('open');menu.focus();}
+    if(e.key==='Tab'&&opened){
+      const focusable=[...nav.querySelectorAll('a[href],button,summary,select')].filter(el=>el.getClientRects().length&&!el.closest('details:not([open]) .rpc-language-options'));
+      const first=focusable[0],last=focusable.at(-1);
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+  links.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false);});
+  const responsive=()=>{if(!collapsed.matches&&opened)setOpen(false);};
+  if(collapsed.addEventListener)collapsed.addEventListener('change',responsive);else collapsed.addListener(responsive);
+  addEventListener('pageshow',()=>{if(opened)setOpen(false);});
   new ResizeObserver(()=>document.documentElement.style.setProperty('--nav-height',nav.getBoundingClientRect().height+'px')).observe(nav);
  }
  function linkPage(key){return '/proyecto/'+key+'/';}

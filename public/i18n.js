@@ -90,8 +90,17 @@ observer=new MutationObserver(records=>{
 });
 const controls=[];const names={es:'Español',pt:'Português',en:'English'};
 function control(host,before=null){
- if(!host)return;const label=document.createElement('label');label.className='rpc-language-control';label.dataset.noTranslate='';label.innerHTML='<span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5h14M5 17.5h14"/></svg></span><select aria-label="Idioma / Language / Idioma"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select>';
- const select=label.querySelector('select');select.value=lang;select.addEventListener('change',()=>setLanguage(select.value));controls.push(select);host.insertBefore(label,before);
+ if(!host)return;const label=document.createElement(host.matches('.final-nav')?'div':'label');label.className='rpc-language-control';label.dataset.noTranslate='';label.innerHTML='<span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5h14M5 17.5h14"/></svg></span><select aria-label="Idioma / Language / Idioma"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select>';
+ const select=label.querySelector('select');select.value=lang;
+ if(host.matches('.final-nav')){
+  const picker=document.createElement('details');picker.className='rpc-language-picker';
+  picker.innerHTML='<summary aria-label="Choose language"><span class="rpc-language-code"></span><span aria-hidden="true">⌄</span></summary><div class="rpc-language-options">'+['en','es','pt'].map(code=>'<button type="button" data-language="'+code+'">'+names[code]+'<span aria-hidden="true">✓</span></button>').join('')+'</div>';
+  label.append(picker);
+  const sync=()=>{picker.querySelector('.rpc-language-code').textContent=lang.toUpperCase();picker.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===lang)));};
+  picker.addEventListener('click',e=>{const b=e.target.closest('[data-language]');if(b){setLanguage(b.dataset.language);picker.open=false;picker.querySelector('summary').focus();}});
+  document.addEventListener('rpc:language',sync);document.addEventListener('click',e=>{if(!picker.contains(e.target))picker.open=false;});sync();
+ }
+ select.addEventListener('change',()=>setLanguage(select.value));controls.push(select);host.insertBefore(label,before);
 }
 function setLanguage(next){
  lang=next;try{localStorage.setItem('rpc-language',lang)}catch{}
