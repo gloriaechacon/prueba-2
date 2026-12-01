@@ -192,7 +192,7 @@ if (select && panel) {
     const list = items(current).filter(x => x.type === gType);
     return `<header class="lxg-head"><h2 class="t-title">${s.lot} ${n} · ${esc(lot.front?.nearestStreet || '')}</h2>
       <div class="lx-tabs" role="tablist"><button type="button" role="tab" data-gtype="photo" aria-selected="${gType === 'photo'}" ${items(current).some(x => x.type === 'photo') ? '' : 'disabled'}>${s.photos}</button><button type="button" role="tab" data-gtype="360" aria-selected="${gType === '360'}" ${items(current).some(x => x.type === '360') ? '' : 'disabled'}>${s.p360}</button></div>
-      <button type="button" class="lxg-close t-button">${s.close} <span aria-hidden="true">✕</span></button></header>
+      <button type="button" class="lxg-close t-button" aria-label="${s.close}"><span aria-hidden="true">✕</span></button></header>
       <div class="lxg-stage"><div class="lxg-frame"></div>
         <button type="button" class="rp-arrow lxg-prev" data-gdir="-1" aria-label="${s.prev}"><span class="rp-arrow-ico">${ARROW(-1)}</span></button>
         <button type="button" class="rp-arrow lxg-next" data-gdir="1" aria-label="${s.next}"><span class="rp-arrow-ico">${ARROW(1)}</span></button></div>

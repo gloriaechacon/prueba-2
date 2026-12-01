@@ -210,7 +210,7 @@
     layout(0, 1);
     cards.forEach(c => { if (c.dataset.visual === 'trend') placeArrow(c, 0); const v = c.querySelector('.ifig-val'); if (!isNaN(+v.dataset.n)) v.textContent = fmt(0, +v.dataset.dec); });
     // Start the first figure once the act is on screen.
-    new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); show(0, null, 1); nudge(root.querySelector('.ifig-side--next')); }, { threshold: 0.35 }).observe(root);
+    new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); show(ctl.index, null, 1); nudge(root.querySelector('.ifig-side--next')); }, { threshold: 0.35 }).observe(root);
     document.addEventListener('rpc:language', () => cards.forEach((c, k) => { const v = c.querySelector('.ifig-val'); if (k === ctl.index && c.classList.contains('is-played')) v.textContent = fmt(+v.dataset.n, +v.dataset.dec); }));
   }
 
