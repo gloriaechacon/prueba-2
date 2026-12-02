@@ -210,7 +210,7 @@
     }).then(() => { sceneEl.classList.add('is-live'); window.__arrivalReady = true; })
       .catch(error => { console.info('Hero sequence unavailable; showing the poster.', error?.message || ''); posterZoom = true; sceneEl.classList.remove('is-live'); });
 
-    const showBeat = p => beats.forEach((b,i) => { if (!b) return; b.style.visibility = (i === 0 ? p < .25 : i === 1 ? p >= .29 && p < .63 : p >= .82) ? 'visible' : 'hidden'; });
+    const showBeat = p => beats.forEach((b,i) => { if (!b) return; b.style.visibility = (i === 0 ? p < .25 : i === 1 ? p >= .35 && p < .79 : p >= .82) ? 'visible' : 'hidden'; });
     showBeat(0);
     const tl = gsap.timeline({
       defaults: { ease: 'power2.inOut' },
@@ -235,8 +235,8 @@
       .to(lines(beats[0])[0], { xPercent: -25, autoAlpha: 0, duration: 0.08 }, 0.16)
       .to(lines(beats[0])[1], { xPercent: 25, autoAlpha: 0, duration: 0.08 }, 0.16);
     if (beats[1]) tl
-      .fromTo(inners(beats[1]), { y: 0, yPercent: 110 }, { yPercent: 0, duration: 0.07, stagger: 0.02 }, 0.30)
-      .to(lines(beats[1]), { y: -30, autoAlpha: 0, duration: 0.07 }, 0.55);
+      .fromTo(inners(beats[1]), { y: 0, yPercent: 110 }, { yPercent: 0, duration: 0.07, stagger: 0.02 }, 0.36)
+      .to(lines(beats[1]), { y: -30, autoAlpha: 0, duration: 0.07 }, 0.71);
     if (beats[2]) tl
       .fromTo(inners(beats[2]), { y: 0, yPercent: 110 }, { yPercent: 0, duration: 0.06, stagger: 0.02 }, 0.84);   // manifest: door opens from 0.85
     tl.fromTo(footer, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.05 }, 0.9);

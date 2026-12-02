@@ -170,3 +170,18 @@ html body .route-pass-website>span{position:static!important;transform:none!impo
  html[lang] body.contact-page:not(#rp-type) .contact-image img{aspect-ratio:2/1!important}
  .rt .route-pass-stats[data-empty=true],.rt .route-pass-perforation[data-empty=true]{display:none}
 }
+
+/* Hero story: aerial invitation, frontal possibilities, then the open door. */
+html body .arrival-beat[data-beat="0"] .arrival-line--left{top:66%;left:12vw}
+html body .arrival-beat[data-beat="0"] .arrival-line--right{top:calc(66% + 1.1em);right:16vw}
+html body .arrival-beat[data-beat="1"] .arrival-line--left{top:44%;left:12vw}
+html body .arrival-beat[data-beat="1"] .arrival-line--right{top:calc(44% + 1.1em);right:12vw}
+@media(max-width:760px){
+ html body .arrival-beat[data-beat="0"] .arrival-line--left{top:64%;left:8vw}
+ html body .arrival-beat[data-beat="0"] .arrival-line--right{top:calc(64% + 1.1em);right:8vw}
+ html body .arrival-beat[data-beat="1"] .arrival-line--left{top:44%;left:8vw}
+ html body .arrival-beat[data-beat="1"] .arrival-line--right{top:calc(44% + 1.1em);right:8vw}
+}
+
+html body .arrival-beat[data-beat="1"]::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 28% 12% at 27% 49%,rgba(244,239,228,.92),rgba(244,239,228,.65) 40%,transparent 100%),radial-gradient(ellipse 25% 12% at 77% 57%,rgba(244,239,228,.92),rgba(244,239,228,.65) 40%,transparent 100%);filter:blur(12px)}
+@media(max-width:760px){html body .arrival-beat[data-beat="1"]::before{background:radial-gradient(ellipse 78% 13% at 50% 51%,rgba(244,239,228,.94),rgba(244,239,228,.65) 50%,transparent 100%)}}
