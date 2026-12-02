@@ -203,7 +203,7 @@
     const portrait = innerHeight > innerWidth * 1.1;
     const variant = mobile || portrait ? 'mobile' : 'desktop';
     // Complete approach over a four-second-equivalent scroll distance (source 7.93s).
-    arrival.style.height = variant === 'desktop' ? '251.324svh' : '175.662svh';
+    arrival.style.height = variant === 'desktop' ? '251.324svh' : '200svh';
     import('/hero-sequence.js?v=site20261201').then(m => m.mountSequence(sceneEl, { variant })).then(c => {
       ctrl = c; ctrl.setProgress(progress);
       return ctrl.ready;
